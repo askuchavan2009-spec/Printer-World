@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Printer World | Professional Printer & Tech Repair Services</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #0066cc;
+            --secondary: #00cc99;
+            --dark: #1a252f;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+
+        body {
+            color: var(--dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .cta-btn {
+            background: var(--primary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, background 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .cta-btn:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(26, 37, 47, 0.75), rgba(26, 37, 47, 0.85)), 
+                        url('https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 35px;
+            opacity: 0.9;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        /* --- About Us --- */
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* --- Services --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--light);
+            padding: 40px 30px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* --- Reviews --- */
+        .reviews-section {
+            background: var(--light);
+            max-width: 100%;
+            width: 100%;
+        }
+
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        }
+
+        .stars {
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            background-color: var(--primary);
+        }
+
+        /* --- FAQ / Questions --- */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            background: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f1f3f5;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: var(--light);
+        }
+
+        /* Active states for pure CSS click if wanted, handled nicely by standard layout */
+        .faq-item:hover .faq-answer {
+            padding: 20px;
+            max-height: 200px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 20px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #a0aec0;
+            text-decoration: none;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2d3748;
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #a0aec0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero h1 { font-size: 2.3rem; }
+            .about-wrapper { grid-template-columns: 1fr; }
+            .hero-badges { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- Header Navigation --- -->
+    <header>
+        <div class="nav-container">
+            <div class="logo"><i class="fa-solid fa-print"></i> Printer<span>World</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#faq">FAQs</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="cta-btn">Book a Repair</a>
+        </div>
+    </header>
+
+    <!-- --- Hero Section --- -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Fast & Reliable Printer Repair Services</h1>
+            <p>From micro-inkjets to industrial plotters, we keep your business printing smoothly. Professional maintenance, toner refilling, and quick IT support at your doorstep.</p>
+            <a href="#services" class="cta-btn" style="background: var(--secondary); box-shadow: 0 4px 15px rgba(0, 204, 153, 0.3);">Explore Services</a>
+            
+            <div class="hero-badges">
+                <div class="badge"><i class="fa-solid fa-truck-fast"></i> Door-Step Service</div>
+                <div class="badge"><i class="fa-solid fa-screwdriver-wrench"></i> Certified Technicians</div>
+                <div class="badge"><i class="fa-solid fa-gauge-high"></i> Same-Day Response</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- About Us Section --- -->
+    <section id="about">
+        <div class="about-wrapper">
+            <div class="about-img">
+                <!-- Premium looking Tech workspace image -->
+                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80" alt="Printer Repair Workspace">
+            </div>
+            <div class="about-text">
+                <div class="section-title" style="text-align: left; margin-bottom: 20px;">
+                    <h2>About Printer World</h2>
+                </div>
+                <h3>Your Trusted Technology Care Partner</h3>
+                <p>At Printer World, we understand that a broken printer can bring an entire office to a halt. With years of hands-on technical expertise, we specialize in breathing life back into your essential office hardware.</p>
+                <br>
+                <p>We pride ourselves on offering upfront transparent pricing, quick turnaround times, and premium replacement parts. Whether it's a routine cartridge refill or a complex motherboard repair for an enterprise plotter, our dedicated team ensures absolute precision and quality.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Our Services Section --- -->
+    <section id="services">
+        <div class="section-title">
+            <h2>Our Specialized Services</h2>
+            <p style="text-align: center; color: var(--gray); margin-top: 10px;">Comprehensive maintenance solutions for all your printing and tech needs.</p>
+        </div>
+        <div class="services-grid">
+            <!-- 1 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-droplet"></i></div>
+                <h3>Inkjet Printer Repair</h3>
+                <p>Fixing printhead clogs, alignment faults, and ink bleeding issues to restore vivid color accuracy.</p>
+            </div>
+            <!-- 2 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Laser Printer Repair</h3>
+                <p>Expert troubleshooting for fuser errors, paper jams, and crisp, smudge-free monochrome outputs.</p>
+            </div>
+            <!-- 3 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-copy"></i></div>
+                <h3>Multifunctional Printer Repair</h3>
+                <p>All-in-one printer care including scanner, copier, and networking error resolutions.</p>
+            </div>
+            <!-- 4 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-scroll"></i></div>
+                <h3>Plotter Repair</h3>
+                <p>Precision calibration and belt/motor repairs for blueprint and wide-format commercial plotters.</p>
+            </div>
+            <!-- 5 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-laptop"></i></div>
+                <h3>Laptop Repair</h3>
+                <p>Hardware upgrades, broken screens, software cleanups, and virus removal to speed up your work.</p>
+            </div>
+            <!-- 6 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-video"></i></div>
+                <h3>Projector Repair & Rent</h3>
+                <p>Lens cleanups and lamp replacements alongside premium projector rentals for your corporate events.</p>
+            </div>
+            <!-- 7 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-oil-can"></i></div>
+                <h3>Toner Refilling</h3>
+                <p>High-grade micro-fine toner powder refilling for deep, long-lasting dark black text.</p>
+            </div>
+            <!-- 8 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-fill-drip"></i></div>
+                <h3>Cartridge Refilling</h3>
+                <p>Cost-effective and eco-friendly ink cartridge refills with rigorous print tests.</p>
+            </div>
+            <!-- 9 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-network-wired"></i></div>
+                <h3>On-Site Support</h3>
+                <p>Live network printing integration and server setup done efficiently within your corporate facility.</p>
+            </div>
+            <!-- 10 -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-house-laptop"></i></div>
+                <h3>Door-Step Service</h3>
+                <p>No hassle transport! Our technicians come straight to your home or office to fix problems instantly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Reviews Section --- -->
+    <div class="reviews-section">
+        <section id="reviews">
+            <div class="section-title">
+                <h2>Happy Customers Reviews</h2>
+            </div>
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Our office laser printer kept jamming right before a big client pitch. Printer World came straight to our office via their door-step service and fixed it within an hour. Saved our day!"</p>
+                    <div class="client-info">
+                        <div class="client-avatar">RK</div>
+                        <div>
+                            <h4>Rahul Kapoor</h4>
+                            <small>Corporate Manager</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Extremely honest pricing! I went in for a plotter repair expecting a heavy bill, but they fixed a small sensor calibration and charged very reasonably. Highly recommended for business accounts."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">SS</div>
+                        <div>
+                            <h4>Sarah Sharma</h4>
+                            <small>Lead Architect</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Superb service for cartridge refilling and laptop maintenance. Their on-site tech set up our entire office wireless local printing network smoothly. Will use them exclusively from now on."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">AM</div>
+                        <div>
+                            <h4>Amit Mishra</h4>
+                            <small>Tech Startup Founder</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- --- FAQ Section --- -->
+    <section id="faq">
+        <div class="section-title">
+            <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">Q: Do you charge a visiting fee for Door-Step services? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">
+                    <p>We charge a very nominal visiting-and-diagnosis fee. However, if you choose to proceed with our recommended repair solution, the diagnosis fee is completely waived off!</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q: How long does a standard printer repair and toner refill take? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">
+                    <p>Toner and cartridge refilling takes roughly 15-20 minutes. Regular printer issues like minor jams or driver problems are fixed on-site instantly. Major hardware errors might require 24-48 hours if specific components need replacement.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q: Will refilling my cartridge reduce the print quality compared to a new one? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">
+                    <p>Not at all. At Printer World, we use dynamic premium micro-fine powder and specialized raw inks tailored exactly to your brand specification (HP, Canon, Epson, Brother, etc.), assuring 98% OEM quality output.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q: What brands of printers and laptops do you service? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">
+                    <p>We service all major industry brands including HP, Canon, Epson, Brother, Samsung, Xerox, Dell, Lenovo, Apple, and Asus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Footer --- -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Printer World</h4>
+                <p>Your one-stop reliable hub for enterprise printer systems, wide format plotter maintenance, hardware installations, and on-demand leasing options.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#about">About Our Journey</a>
+                <a href="#services">Our Offerings</a>
+                <a href="#reviews">Testimonials</a>
+                <a href="#faq">Help & FAQs</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <p><i class="fa-solid fa-phone"></i> +1 (555) 019-2834</p>
+                <p><i class="fa-solid fa-envelope"></i> support@printerworld.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> 102 Business Park Avenue, Tech Zone</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Printer World. All Rights Reserved. Designed to Impress.
+        </div>
+    </footer>
+
+</body>
+</html>
